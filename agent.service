@@ -1,0 +1,15 @@
+[Unit]
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/agent
+EnvironmentFile=/home/ubuntu/agent/.env
+ExecStart=/home/ubuntu/agent/.venv/bin/python \
+    -u agent.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
